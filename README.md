@@ -1,15 +1,35 @@
-# New Image Hair Salon
+# New Image Hair Salon — website
 
-Bilingual (EN/ES) website for New Image Hair Salon, 3851 W North Ave, Chicago, IL 60647.
+Full-stack bilingual (EN/ES) website for New Image Hair Salon, 3851 W North Ave, Chicago, IL 60647.
+
+## Stack
+
+- React 19 + TypeScript + Vite + Tailwind (frontend)
+- Hono + tRPC 11 (API)
+- Drizzle ORM + MySQL (bookings database)
 
 ## Features
-- English / Spanish toggle with first-visit language picker
+
+- Bilingual EN/ES with first-visit language modal
 - Dark / light mode
-- Booking form (mailto to salon)
-- 4 service pages: Cuts & Fades, Color & Styling, Kids' Haircuts, Nails & Beauty
-- SEO: JSON-LD HairSalon schema, sitemap.xml, robots.txt, Open Graph
-- Scroll animations, parallax, marquee
+- Online booking with calendar + real-time slot availability (`/book`)
+- Double-booking protection, past-slot blocking, Chicago-timezone hours
+- Admin bookings dashboard at `/admin` (passcode-protected)
+- SEO: sitemap.xml, robots.txt, JSON-LD HairSalon schema
 
-Plain HTML/CSS/JS — no build step. Open `index.html` or serve the folder statically.
+## Develop
 
-Book: (773) 414-7130 · lupizypaco@gmail.com
+```bash
+npm install
+npm run db:push   # create/sync the bookings table (needs DATABASE_URL in .env)
+npm run dev       # http://localhost:3000
+```
+
+## Build / run production
+
+```bash
+npm run build
+npm start
+```
+
+Photos in `public/assets/` are not tracked in git (binary) — keep them in place locally or upload via the GitHub web UI.
